@@ -1,0 +1,511 @@
+[
+ {
+  "t": "1. Como funciona um mod do Wartales",
+  "body": [
+   {
+    "note": "**Esta é a OBT1, um teste beta aberto.** Ela foi verificada em cópias dos arquivos do jogo, mas quase não foi testada em campanhas de verdade, então você pode encontrar erros. Antes de jogar com um mod, copie a pasta `save`, que fica dentro da pasta do jogo, e teste o mod primeiro em uma campanha nova."
+   },
+   {
+    "p": "O Wartales guarda os dados em arquivos grandes que terminam em **.pak**. O mais importante é o `res.pak`: nele estão os números, as regras e os textos do jogo."
+   },
+   {
+    "p": "Ao abrir, o jogo lê o `res.pak` e depois o `res1.pak`, o arquivo do seu mod. Um arquivo encontrado no `res1.pak` toma o lugar do mesmo arquivo no `res.pak`."
+   },
+   {
+    "p": "Por isso, um mod só precisa ter os arquivos que ele muda. O original continua como está, e para retirar o mod basta retirar o arquivo dele."
+   },
+   {
+    "note": "A ferramenta sempre cria um `res1.pak`. O Character Editor guarda os ícones personalizados em um arquivo próprio, normalmente `res2.pak`. Se esse arquivo for o seu `res1.pak` quando você instalar um mod, a ferramenta o passa para `res2.pak`, e os ícones continuam no jogo. O jogo não lê um `res2.pak` sem um `res1.pak`: quando você retira o mod por aqui, os ícones voltam para `res1.pak`. Se você apagar o `res1.pak` manualmente, renomeie você mesmo o `res2.pak` para `res1.pak`."
+   },
+   {
+    "p": "Mods mais antigos substituem o `res.pak` inteiro. Eles funcionam até a próxima atualização do jogo, e dois deles nunca podem ser usados juntos. A ferramenta não abre esses: ela trabalha com um `res1.pak` pequeno."
+   }
+  ]
+ },
+ {
+  "t": "2. Seu primeiro mod, em cinco passos",
+  "body": [
+   {
+    "p": "Vamos fazer a melhor tenda dar mais Pontos de Valor. Siga os passos: o próximo controle a usar tem um contorno dourado, e cada passo se marca sozinho."
+   },
+   {
+    "do": 1
+   },
+   {
+    "p": "Você não precisa instalar. Salvar em outro lugar também vale."
+   }
+  ]
+ },
+ {
+  "t": "3. Ajustes prontos",
+  "body": [
+   {
+    "p": "**Ajustes prontos** tem as mudanças que as pessoas mais pedem, já explicadas: inimigos, dinheiro, viagem, níveis, prisioneiros, cavalos, minigames. Mexa em um controle, e a ferramenta muda todos os números que estão por trás dele."
+   },
+   {
+    "ul": [
+     "**×** multiplica o que o jogo tem: 2× é o dobro, 0,5× é a metade, e 1× é o jogo original.",
+     "**Ver os valores** lista cada número que um ajuste muda, com o original ao lado.",
+     "A seta traz um ajuste de volta.",
+     "**Guardar estes ajustes…** dá um nome aos que estão em uso. Eles ficam em **Meus conjuntos**, e um clique leva todos para outro mod.",
+     "**Minigames automáticos** deixa todos os minigames no mais fácil de uma vez. Você ainda pode mexer em cada um depois.",
+     "Os ajustes que você usa ficam na parte de baixo da janela. Clique em um para ir até ele, ou no x para retirar."
+    ]
+   },
+   {
+    "p": "Você pode usar os dois juntos: um ajuste aqui, e depois os números um a um em **Editar valores**."
+   },
+   {
+    "note": "Os ajustes com a marca **Testado no jogo** foram usados em uma campanha de verdade. Os outros ainda não, então teste o seu mod antes de compartilhar."
+   }
+  ]
+ },
+ {
+  "t": "4. Alterar valores",
+  "body": [
+   {
+    "p": "**Editar valores** tem as listas à esquerda, tudo o que há na lista no meio e o que você escolheu à direita."
+   },
+   {
+    "ul": [
+     "**No jogo** mostra a descrição como o jogo escreve. Os números que você alterou ficam em dourado.",
+     "**Geral** tem preço, peso e raridade. **O que faz** tem os números da descrição.",
+     "**Todo o resto** tem os números sem um nome próprio. Eles mantêm os nomes usados pelos desenvolvedores.",
+     "Abaixo de cada número está o original. A seta ao lado traz o original de volta. **Desfazer** (Ctrl+Z) volta a sua última alteração, e Ctrl+Y refaz."
+    ]
+   },
+   {
+    "p": "A busca procura em todas as listas ao mesmo tempo. O número ao lado de cada lista diz quantos ela encontrou ali. Quando várias coisas têm o mesmo nome, umas palavras em dourado dizem o que muda."
+   },
+   {
+    "p": "Algumas coisas não têm nome no jogo, como itens que nunca foram terminados. Elas ficam escondidas até você pedir, no fim da lista."
+   },
+   {
+    "note": "Mude uma coisa de cada vez e teste no jogo. Quando algo der errado, você sabe o que foi."
+   }
+  ]
+ },
+ {
+  "t": "5. Onde encontrar cada coisa",
+  "body": [
+   {
+    "ul": [
+     "**Itens**: armas, armaduras, comida, ferramentas do acampamento. Preço, peso, atributos e efeitos.",
+     "**Habilidades**: o que as habilidades fazem, o custo em Pontos de Valor e as rodadas para recarregar.",
+     "**Status**: efeitos como queimadura ou sangramento.",
+     "**Características**: as boas e as ruins dos acompanhantes.",
+     "**Classes**: atributos e habilidades dos acompanhantes e dos inimigos.",
+     "**Facções**: os grupos do mapa, os combatentes e o que deixam cair.",
+     "**Receitas**: o que cada coisa pede para ser feita.",
+     "**Espólios**: o que pode ser encontrado, quanto e com que chance.",
+     "**Regras do jogo**: os números gerais, como níveis, preços, salários e prisioneiros.",
+     "**Títulos**: os títulos que os acompanhantes podem ter e o que cada um pede.",
+     "**Outras tabelas…**: todo o resto."
+    ]
+   },
+   {
+    "h": "Valores que dependem de outro"
+   },
+   {
+    "p": "Algumas descrições mostram um número que não está no item, mas em outra tabela, ou que o jogo calcula. Ele aparece no texto, mas não como campo."
+   },
+   {
+    "note": "Um número marcado com aviso também é calculado pelo script da habilidade. Mudar esse número pode não fazer nada."
+   }
+  ]
+ },
+ {
+  "t": "6. Listas, textos e vários de uma vez",
+  "body": [
+   {
+    "h": "Listas"
+   },
+   {
+    "p": "Bônus, atributos, ingredientes, espólios e as habilidades de uma classe são listas. **Adicionar** coloca uma linha nova, o X retira uma, e a seta deixa a lista como era."
+   },
+   {
+    "p": "**Adicionar uma propriedade…** dá a algo um valor que outros do mesmo tipo têm, como um preço ou um nível. O X ao lado de um valor o retira, e o jogo passa a usar o próprio padrão."
+   },
+   {
+    "h": "Nomes e descrições"
+   },
+   {
+    "p": "**Nome e textos…** mostra os textos nos nove idiomas do jogo. Escreva no seu e clique em **Usar estes em todos os idiomas** se não quiser traduzir: sem isso, os outros idiomas ficam com o texto antigo."
+   },
+   {
+    "note": "Mantenha os códigos, como `::value::` ou `[Willpower]`. O jogo coloca ali um número ou uma imagem."
+   },
+   {
+    "h": "Vários de uma vez"
+   },
+   {
+    "ol": [
+     "Clique em **Selecionar vários**.",
+     "Busque ou escolha um grupo, como Armas, e clique em **Selecionar tudo o que aparece**. Um clique inclui ou tira um, e Shift seleciona tudo o que está no meio.",
+     "Escolha o valor e defina, some ou mude em porcentagem. Um clique em um sim ou não dá aquilo a todos. Para valores que só alguns têm, marque **Dar também aos** que não têm."
+    ]
+   },
+   {
+    "p": "Com itens selecionados há mais: **Receitas…** cria uma receita para cada um que não tem, **Tabela de espólios…** coloca todos em uma tabela que os inimigos humanos podem deixar, e **Variações…** faz versões deles."
+   },
+   {
+    "p": "A alteração inteira é um passo só: **Desfazer** volta tudo."
+   }
+  ]
+ },
+ {
+  "t": "7. Algo novo",
+  "body": [
+   {
+    "p": "**Duplicar…** cria um novo item, habilidade, status, título ou receita, igual ao que você escolheu. Escolha o mais parecido com o que você quer, dê um nome ao novo e altere como quiser."
+   },
+   {
+    "ul": [
+     "**Item**: nada no jogo dá este item ainda. Clique em **Criar uma receita para ele…** ou **Vender em lojas…**, ou adicione-o a algo em **Espólios**.",
+     "**Habilidade**: adicione-a às **Habilidades da classe** em Classes, ou como a habilidade de um item.",
+     "**Status**: adicione-o a um item ou habilidade que dê status, ou use um editor de saves.",
+     "**Título**: o jogo não conta nada para ele, então só um editor de saves pode dar."
+    ]
+   },
+   {
+    "h": "Variações de armas e armaduras"
+   },
+   {
+    "p": "**Variações…** cria versões de um item com uma coisa diferente: um atributo a mais ou a habilidade de outro do mesmo tipo. Fica nos detalhes de um item e em **Selecionar vários**, para muitos de uma vez."
+   },
+   {
+    "ol": [
+     "Escolha os atributos e as habilidades. O botão diz quantas variações isso cria.",
+     "Escolha onde elas aparecem. Uma tabela de espólios que dá o item pelo nome passa a sortear o item ou uma das variações, com a mesma chance de antes.",
+     "Clique em **Criar**. Para retirar, abra a mesma janela de novo."
+    ]
+   },
+   {
+    "note": "No jogo, uma variação tem o mesmo nome do item. Um save que tenha uma precisa do seu mod."
+   },
+   {
+    "p": "**Criar com efeitos…**, em Habilidades e em Características, monta algo novo com efeitos que o jogo já tem. Procure o que você quer que ela faça, ou escolha um momento, como **No fim de um turno**."
+   },
+   {
+    "ol": [
+     "Dê um nome.",
+     "Escolha até 6 efeitos. Alguns têm um **Nível 2**: como o jogo os deixa depois de uma melhoria.",
+     "Para uma habilidade, escolha uma imagem. Para uma característica, escolha se novos recrutas podem ter.",
+     "Clique em **Criar** e depois altere os números à direita."
+    ]
+   },
+   {
+    "p": "Os scripts e os textos dos efeitos são juntados para você, nos nove idiomas. Essas habilidades são passivas: funcionam sozinhas, sem um botão na batalha. Para uma com botão, use **Duplicar…**."
+   },
+   {
+    "note": "Um save que tenha algo seu precisa do seu mod. Antes de parar de usar o mod, tire aquilo de todos naquele save e salve de novo."
+   },
+   {
+    "p": "Algumas habilidades e alguns status fazem parte do programa do jogo, que os reconhece pelo nome interno. Uma cópia deles tem o texto e não faz nada. A ferramenta avisa quando parece ser o caso."
+   },
+   {
+    "p": "A ferramenta não altera o que pertence a cada DLC e não mexe em scripts. Esses só podem ser editados em **Arquivos**."
+   }
+  ]
+ },
+ {
+  "t": "8. Espólios, XP e grupos iniciais",
+  "body": [
+   {
+    "h": "Tabelas de espólios"
+   },
+   {
+    "p": "Uma tabela de espólios é uma lista do que pode sair. A cada vez, o jogo sorteia **uma** das linhas. A ferramenta mostra a chance real de cada uma, calculada pelos pesos: com pesos 1 e 3, a segunda sai três vezes em quatro."
+   },
+   {
+    "ol": [
+     "Em **Espólios**, clique em **Nova tabela de espólios…** e dê um nome, ou duplique uma do jogo.",
+     "Adicione o que pode sair: um item, qualquer item de um tipo, algo de outra tabela, ou nada. **Nada** é o jeito de deixar o resto mais raro.",
+     "Diga quantos, e a qualidade se quiser.",
+     "Clique em **Usar em algum lugar…** e escolha inimigos humanos, um grupo de inimigos, uma classe, outra tabela ou os baús do mapa. Até lá, o jogo não a usa."
+    ]
+   },
+   {
+    "p": "Uma tabela também pode **sortear junto com** outra: as linhas das duas são reunidas, e uma delas é sorteada."
+   },
+   {
+    "h": "XP e nível máximo"
+   },
+   {
+    "p": "A **Tabela de XP…**, em **Ajustes prontos**, tem o XP de cada nível. Mude linha por linha ou todas de uma vez, e escolha o nível máximo, até 60. Ela também tem o XP das profissões."
+   },
+   {
+    "note": "O jogo foi feito para 15 níveis. Acima disso, os Acompanhantes ganham atributos, mas nenhuma habilidade nova, e um save com um deles pode não abrir sem o mod. Teste em uma cópia do seu save."
+   },
+   {
+    "h": "Grupos iniciais"
+   },
+   {
+    "p": "**Grupos iniciais…**, em **Ajustes prontos**, tem as companhias com que uma campanha nova pode começar. Escolha uma e mude os quatro companheiros, as profissões e as coisas com que começam. O nome, a história e as sugestões de nome da companhia podem ser escritos nos nove idiomas."
+   },
+   {
+    "ul": [
+     "Alguns grupos ficam bloqueados até você fazer algo no jogo. **Liberado desde o início** tira isso. Os de uma DLC ainda precisam da DLC.",
+     "Alguém do grupo precisa poder vir com um escudo, como um Espadachim, um Guerreiro ou um Bruto. Sem isso o jogo travaria na tela de nova campanha, então a ferramenta não salva.",
+     "A Cavalaria traz um Cavalo, que ocupa um dos quatro lugares."
+    ]
+   },
+   {
+    "note": "Só vale para campanhas novas: uma companhia que já começou fica como está."
+   }
+  ]
+ },
+ {
+  "t": "9. O mapa: lojas, baús, inimigos e facções",
+  "body": [
+   {
+    "p": "Criar algo é metade do caminho. A outra metade é fazer o jogador encontrar."
+   },
+   {
+    "h": "Lojas e baús"
+   },
+   {
+    "p": "Escolha um item e clique em **Vender em lojas…**. Busque uma loja pelo nome, pela cidade, pela região ou pelo que ela vende, e marque quantas quiser."
+   },
+   {
+    "p": "Para baús, abra uma tabela em **Espólios**, clique em **Usar em algum lugar…** e escolha **Baús do mapa**: todos, ou os de uma região."
+   },
+   {
+    "h": "Um inimigo seu"
+   },
+   {
+    "ol": [
+     "Em **Classes**, escolha a mais parecida com o que você quer e clique em **Duplicar…**. **Fazer dela um campeão** a transforma em um chefe.",
+     "Altere os atributos, as habilidades e o equipamento. Uma classe de Acompanhante não tem equipamento próprio: clique em **Dar equipamento…**.",
+     "Clique em **Colocar no mapa…** e escolha o lugar, o que ele faz ali, a força, o que diz e quem vem junto.",
+     "Ou clique em **Fazer lutar por uma facção…**, e ele entra nos grupos que a facção já tem."
+    ]
+   },
+   {
+    "h": "Uma facção sua"
+   },
+   {
+    "p": "Em **Facções**, duplique uma. A nova tem uma lista própria de combatentes, em **Ver os combatentes**, e você coloca os grupos dela no mapa um a um."
+   },
+   {
+    "note": "Salve antes de ir até um inimigo novo pela primeira vez. Depois que você passa perto, aquele save guarda uma cópia, e o que você mudar nele não aparece mais ali."
+   }
+  ]
+ },
+ {
+  "t": "10. Criar e instalar",
+  "body": [
+   {
+    "p": "**Criar res1.pak** verifica o seu mod e pergunta onde ele deve ficar. Feche o Wartales antes: nada é salvo com o jogo aberto."
+   },
+   {
+    "ul": [
+     "**Salvar em outro lugar**: para compartilhar ou para instalar depois. Copiar para a pasta do jogo já instala. Dê outro nome se quiser manter um mais antigo ao lado.",
+     "**Instalar no jogo**: a ferramenta coloca na pasta do jogo para você.",
+     "**Substituir**: quando já existe um `res1.pak`, a ferramenta pergunta antes de sobrescrever e guarda uma cópia na pasta Backups."
+    ]
+   },
+   {
+    "h": "Saves e o Character Editor"
+   },
+   {
+    "p": "A janela também diz duas coisas sobre o seu mod. **Saves**: se um save jogado com ele vai precisar dele, o que causa isso e como liberar o save. **Character Editor**: se esse editor abre com o seu mod no jogo e quais das novidades ele pode dar."
+   },
+   {
+    "p": "Enquanto você trabalha, **Os saves vão precisar do mod** aparece embaixo assim que uma alteração prende os saves ao mod. Números alterados nunca fazem isso."
+   },
+   {
+    "h": "A mensagem da tela de título"
+   },
+   {
+    "p": "Com um mod ativo, o jogo diz no início que alguns arquivos estão danificados. **Mensagem da tela de título…**, em **Ajustes prontos**, escreve algo melhor ali, nos nove idiomas."
+   },
+   {
+    "h": "Retirar"
+   },
+   {
+    "p": "Para retirar um mod, clique em **Abrir…** e depois em **Retirar**. Ele vai para Backups, e **Colocar de volta** o traz de novo."
+   },
+   {
+    "note": "Feche o Wartales antes de instalar ou retirar um mod: ele só lê os arquivos quando abre."
+   }
+  ]
+ },
+ {
+  "t": "11. Mais de um mod",
+  "body": [
+   {
+    "p": "Use um mod por vez. Quase todo mod altera os mesmos arquivos, e o jogo só fica com uma versão de cada arquivo: um segundo mod ao lado do primeiro o desfaria."
+   },
+   {
+    "p": "Então coloque tudo o que você quer em um único mod e crie dele um único `res1.pak`."
+   },
+   {
+    "ol": [
+     "Abra um dos mods em **Abrir…**.",
+     "Veja o que o outro muda: abra-o também e clique em **Ver todas as alterações**.",
+     "Faça essas alterações no primeiro e crie um novo `res1.pak`."
+    ]
+   }
+  ]
+ },
+ {
+  "t": "12. Abrir um res1.pak",
+  "body": [
+   {
+    "p": "Clique em **Abrir…** e escolha um mod da pasta do jogo, ou **Abrir um res1.pak** para um arquivo de outro lugar. Você também pode soltar o arquivo na janela. Ele abre como cópia: o arquivo em si não muda. Na mesma janela, os ícones ao lado de **Seus mods** renomeiam, duplicam ou excluem um mod. O excluído vai para a pasta Removed."
+   },
+   {
+    "ul": [
+     "O que o mod alterou aparece marcado com **MOD**. **Alterados** mostra só isso.",
+     "Cada número mostra o original e o que está no mod.",
+     "**Ver todas as alterações** lista tudo o que é diferente do jogo original."
+    ]
+   },
+   {
+    "p": "O arquivo precisa estar inteiro e ser feito para a versão do jogo que você tem. Quando não é assim, a ferramenta avisa que ele não é compatível ou está corrompido, e deixa tudo como estava."
+   },
+   {
+    "note": "Quando o mod não é seu, guarde para uso próprio, ou peça ao autor antes de compartilhar, e dê os créditos."
+   }
+  ]
+ },
+ {
+  "t": "13. Editar arquivos à mão",
+  "body": [
+   {
+    "p": "**Arquivos** mostra o que há dentro dos arquivos .pak. Serve para o que a ferramenta não tem campo, como imagens e scripts."
+   },
+   {
+    "ol": [
+     "Marque os arquivos e clique em **Extrair**. Eles vão para **Unpacked**, dentro de **Documentos**, **Wartales Modding Tool**.",
+     "Edite com os seus próprios programas e salve no mesmo lugar, com o mesmo nome.",
+     "Clique em **Trazer de volta meus arquivos editados…**. A ferramenta encontra o que mudou e verifica se o jogo consegue ler."
+    ]
+   },
+   {
+    "h": "Programas que ajudam"
+   },
+   {
+    "ul": [
+     "Para `.cdb`, `.xml` e `.json`: um editor de texto como o Notepad++ ou o Visual Studio Code.",
+     "Para `.png`: qualquer editor de imagens. Mantenha o tamanho da imagem e o fundo transparente."
+    ]
+   },
+   {
+    "note": "Não use o Word. Ele adiciona formatação que o jogo não consegue ler."
+   }
+  ]
+ },
+ {
+  "t": "14. Dentro do data.cdb",
+  "body": [
+   {
+    "p": "O `data.cdb` é um arquivo de texto em um formato chamado **JSON**. É um conjunto de tabelas, e cada tabela tem linhas. Isto é parte de uma linha:"
+   },
+   {
+    "p": "`\"id\": \"TentT3\",`"
+   },
+   {
+    "p": "`\"price\": 99,`"
+   },
+   {
+    "ul": [
+     "À esquerda está o nome, sempre entre aspas. À direita está o valor.",
+     "Textos têm aspas. Números, `true` e `false` não têm.",
+     "Decimais usam ponto: `0.5`, nunca `0,5`.",
+     "Há uma vírgula entre um valor e o próximo, e nenhuma depois do último."
+    ]
+   },
+   {
+    "p": "O **id** é o nome pelo qual as outras tabelas encontram aquela linha. Não mude: o que aponta para ele passaria a apontar para nada."
+   },
+   {
+    "p": "Em **Editar valores**, **Avançado: abrir os dados brutos** vai direto para a linha do que você escolheu."
+   }
+  ]
+ },
+ {
+  "t": "15. Textos e imagens",
+  "body": [
+   {
+    "p": "Para nomes e descrições, **Nome e textos…** em **Editar valores** é o caminho fácil. Os outros textos do jogo estão na pasta `lang` do `res.pak`, um arquivo para cada idioma: `lang/export_en.xml` é o inglês, `lang/export_pt-BR.xml` é o português do Brasil."
+   },
+   {
+    "ul": [
+     "Mude só o que está entre as marcas: em `<name>Tenda</name>`, só `Tenda`.",
+     "Mantenha o que está entre dois pares de dois-pontos, como `::value::`. O jogo coloca o número ali.",
+     "Um texto alterado aparece só no idioma do arquivo dele."
+    ]
+   },
+   {
+    "p": "A maior parte das imagens está no `assets.pak`: escolha-o em **Olhar dentro de**. Uma imagem alterada também vai para o seu `res1.pak`, com o mesmo caminho."
+   }
+  ]
+ },
+ {
+  "t": "16. Quando algo dá errado",
+  "body": [
+   {
+    "h": "O jogo não abre"
+   },
+   {
+    "p": "Retire o mod em **Abrir…**, **Retirar**. Se o jogo voltar a abrir, o problema está no mod: desfaça as últimas coisas que você mudou."
+   },
+   {
+    "h": "Nada mudou no jogo"
+   },
+   {
+    "ul": [
+     "Feche o jogo por completo e abra de novo.",
+     "Veja se o arquivo está na pasta do jogo, com o nome `res1.pak`.",
+     "Veja se há outro mod na pasta do jogo, como um `res2.pak` com os mesmos arquivos. Retire-o.",
+     "Alguns valores só são usados quando a coisa é criada, então o que você já tem em um save pode ficar com o antigo."
+    ]
+   },
+   {
+    "h": "Depois de uma atualização do jogo"
+   },
+   {
+    "p": "Abra o seu mod na ferramenta. Ela diz quais das suas alterações não servem mais. Depois crie o `res1.pak` de novo: o antigo ainda carrega os dados de antes da atualização."
+   },
+   {
+    "h": "Seus saves"
+   },
+   {
+    "p": "Mudar números normalmente é seguro. Retirar um mod que adicionou itens ou habilidades novos pode causar problemas em saves que usam essas coisas. Guarde uma cópia do seu save antes de tentar algo grande."
+   },
+   {
+    "h": "Voltar ao original"
+   },
+   {
+    "p": "Retire o `res1.pak` da pasta do jogo. Se um mod substituiu o `res.pak`, use **Verificar integridade dos arquivos do jogo** na Steam."
+   },
+   {
+    "h": "Encontrou um erro na ferramenta?"
+   },
+   {
+    "p": "Este é um teste beta aberto, então todo relato ajuda. Diga qual é a sua versão (OBT1, ao lado do nome da ferramenta), o que você fez, o que esperava e o que aconteceu, com a mensagem que apareceu. Se for sobre um mod específico, o arquivo `mod.json` dele também ajuda: fica em **Documentos**, **Wartales Modding Tool**, **Mods**, na pasta com o nome do mod."
+   }
+  ]
+ },
+ {
+  "t": "Glossário",
+  "body": [
+   {
+    "ul": [
+     "**.pak**: um arquivo com muitos arquivos dentro, como um zip.",
+     "**res.pak**: os dados do jogo. Esta ferramenta nunca o altera.",
+     "**res1.pak**: o arquivo de um mod, lido depois do `res.pak`.",
+     "**Extrair**: tirar arquivos de um .pak.",
+     "**data.cdb**: as tabelas com quase todos os números e regras.",
+     "**JSON**: o formato de texto do data.cdb.",
+     "**id**: o nome de uma linha, usado pelas outras tabelas para encontrá-la.",
+     "**Tabela**: uma lista de coisas do mesmo tipo, como itens ou habilidades.",
+     "**Script**: um pequeno programa dentro de uma habilidade. Ele pode calcular números sozinho.",
+     "**Backup**: uma cópia guardada para o caso de algo dar errado."
+    ]
+   }
+  ]
+ }
+]

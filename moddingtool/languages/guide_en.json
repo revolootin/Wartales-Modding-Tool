@@ -1,0 +1,511 @@
+[
+ {
+  "t": "1. How a Wartales mod works",
+  "body": [
+   {
+    "note": "**This is OBT1, an open beta test.** It was checked on copies of the game files, but it has hardly been tried in real campaigns, so you may find mistakes. Before you play with a mod, copy the `save` folder, which is inside the game folder, and try the mod in a new campaign first."
+   },
+   {
+    "p": "Wartales keeps its data in big files that end in **.pak**. The one that matters most is `res.pak`: the numbers, the rules and the texts of the game are in it."
+   },
+   {
+    "p": "When the game starts it reads `res.pak`, and then `res1.pak`, the file of your mod. A file found in `res1.pak` takes the place of the same file in `res.pak`."
+   },
+   {
+    "p": "So a mod only needs the files it changes. The original stays as it is, and taking the mod out is as easy as taking out its file."
+   },
+   {
+    "note": "The tool always makes a `res1.pak`. The Character Editor keeps its custom icons in a file of its own, normally `res2.pak`. If that file is your `res1.pak` when you install a mod, the tool moves it to `res2.pak`, and the icons stay in the game. The game does not read a `res2.pak` without a `res1.pak`: when you take the mod out here, the icons go back to `res1.pak`. If you delete `res1.pak` by hand, rename `res2.pak` to `res1.pak` yourself."
+   },
+   {
+    "p": "Older mods replace the whole `res.pak`. They work until the next game update, and two of them can never be used together. The tool does not open those: it works with a small `res1.pak`."
+   }
+  ]
+ },
+ {
+  "t": "2. Your first mod, in five steps",
+  "body": [
+   {
+    "p": "We are going to make the best tent give more Valour Points. Follow the steps: the control to use next has a gold outline, and each step ticks itself."
+   },
+   {
+    "do": 1
+   },
+   {
+    "p": "You do not need to install it. Saving it somewhere else counts too."
+   }
+  ]
+ },
+ {
+  "t": "3. Quick settings",
+  "body": [
+   {
+    "p": "**Quick settings** has the changes that people ask for most, already explained: enemies, money, travel, levels, prisoners, horses, minigames. Move a control, and the tool changes every number behind it."
+   },
+   {
+    "ul": [
+     "**×** multiplies what the game has: 2× is twice as much, 0.5× is half, and 1× is the original game.",
+     "**See the values** lists each number that a setting changes, with the original beside it.",
+     "The arrow brings a setting back.",
+     "**Keep these settings…** gives a name to the ones in use. They stay in **My sets**, and one click brings them all to another mod.",
+     "**Automatic minigames** sets every minigame to its easiest at once. You can still move each one afterwards.",
+     "The settings you use are at the bottom of the window. Click one to go to it, or its cross to take it out."
+    ]
+   },
+   {
+    "p": "You can use both together: a setting here, and then the numbers one by one in **Edit values**."
+   },
+   {
+    "note": "Settings with the mark **Tried in the game** were used in a real campaign. The others were not yet, so try your mod before you share it."
+   }
+  ]
+ },
+ {
+  "t": "4. Changing values",
+  "body": [
+   {
+    "p": "**Edit values** has the lists on the left, everything in the list in the middle, and the thing you picked on the right."
+   },
+   {
+    "ul": [
+     "**In the game** shows the description as the game writes it. Numbers you changed are in gold.",
+     "**General** has price, weight and rarity. **What it does** has the numbers of the description.",
+     "**Everything else** has the numbers without a name of their own. They keep the names used by the developers.",
+     "Under each number is the original one. The arrow beside it brings it back. **Undo** (Ctrl+Z) takes back your last change, and Ctrl+Y does it again."
+    ]
+   },
+   {
+    "p": "The search looks in every list at the same time. The number beside each list says how many it found there. When several things have the same name, a few words in gold say what is different."
+   },
+   {
+    "p": "Some things have no name in the game, such as items that were never finished. They stay hidden until you ask for them at the end of the list."
+   },
+   {
+    "note": "Change one thing at a time and try it in the game. When something goes wrong, you know what it was."
+   }
+  ]
+ },
+ {
+  "t": "5. Where to find what",
+  "body": [
+   {
+    "ul": [
+     "**Items**: weapons, armour, food, camp tools. Price, weight, attributes and effects.",
+     "**Skills**: what skills do, their Valour Points cost and the rounds they take to recharge.",
+     "**Statuses**: effects such as burning or bleeding.",
+     "**Traits**: the good and bad traits of companions.",
+     "**Classes**: attributes and skills of companions and enemies.",
+     "**Factions**: the groups of the map, their fighters and what they drop.",
+     "**Recipes**: what each thing takes to be made.",
+     "**Loot**: what can be found, how much, and how likely it is.",
+     "**Game rules**: the general numbers, such as levels, prices, wages and prisoners.",
+     "**Titles**: the titles that companions can carry, and what each one asks for.",
+     "**Other tables…**: all the rest."
+    ]
+   },
+   {
+    "h": "Values that depend on another"
+   },
+   {
+    "p": "Some descriptions show a number that is not in the item but in another table, or that the game works out. Those appear in the text, but not as a field."
+   },
+   {
+    "note": "A number marked with a warning is also worked out by the script of the skill. Changing it may do nothing."
+   }
+  ]
+ },
+ {
+  "t": "6. Lists, texts and many at once",
+  "body": [
+   {
+    "h": "Lists"
+   },
+   {
+    "p": "Bonuses, attributes, ingredients, loot and the skills of a class are lists. **Add** puts a new line in, the cross takes one out, and the arrow brings the list back as it was."
+   },
+   {
+    "p": "**Add a property…** gives something a value that others of the same kind have, such as a price or a level. The cross beside a value takes it out, and the game then uses its own default."
+   },
+   {
+    "h": "Names and descriptions"
+   },
+   {
+    "p": "**Name and texts…** has them in the nine languages of the game. Write in yours and press **Use these in every language** if you do not want to translate: otherwise the other languages keep the old text."
+   },
+   {
+    "note": "Keep the codes, such as `::value::` or `[Willpower]`. The game puts a number or a picture there."
+   },
+   {
+    "h": "Many at once"
+   },
+   {
+    "ol": [
+     "Press **Select several**.",
+     "Search or pick a group, such as Weapons, and press **Select all shown**. Clicking adds one or takes it out, and Shift selects everything in between.",
+     "Choose the value, and set it, add to it or change it by a percentage. A click on a yes or no gives it to all. For values that only some of them have, tick **Also give it to** the others."
+    ]
+   },
+   {
+    "p": "With items selected there is more: **Recipes…** makes a recipe for each one that has none, **Loot table…** puts them all in a table that human enemies can leave, and **Variations…** makes versions of them."
+   },
+   {
+    "p": "The whole change is a single step: **Undo** takes it all back."
+   }
+  ]
+ },
+ {
+  "t": "7. Something new",
+  "body": [
+   {
+    "p": "**Duplicate…** makes a new item, skill, status, title or recipe, equal to the one you picked. Choose the one closest to what you want, give the new one a name, and change it as you like."
+   },
+   {
+    "ul": [
+     "**Item**: nothing in the game gives it yet. Press **Make a recipe for it…** or **Sell it in shops…**, or add it to something in **Loot**.",
+     "**Skill**: add it to **Skills of the class** in Classes, or as the skill of an item.",
+     "**Status**: add it to an item or a skill that gives statuses, or use a save editor.",
+     "**Title**: the game counts nothing for it, so only a save editor can give it."
+    ]
+   },
+   {
+    "h": "Variations of weapons and armour"
+   },
+   {
+    "p": "**Variations…** makes versions of an item with one thing different: one more attribute, or the skill of another one of its kind. It is in the details of an item, and in **Select several** for many at once."
+   },
+   {
+    "ol": [
+     "Pick the attributes and the skills. The button says how many variations that makes.",
+     "Choose where they come out. A loot table that gives the item by name then draws the item or one of its variations, with the same chance as before.",
+     "Press **Create**. To take them out, open the same window again."
+    ]
+   },
+   {
+    "note": "In the game, a variation has the same name as the item. A save that has one needs your mod."
+   },
+   {
+    "p": "**Create from effects…**, in Skills and in Traits, puts a new one together from effects that the game already has. Search what you want it to do, or pick a moment, such as **At the end of a turn**."
+   },
+   {
+    "ol": [
+     "Give it a name.",
+     "Pick up to 6 effects. Some have a **Level 2**: how the game makes them after an upgrade.",
+     "For a skill, choose a picture. For a trait, choose if new recruits can have it.",
+     "Press **Create**, and then change the numbers on the right."
+    ]
+   },
+   {
+    "p": "The scripts and the texts of the effects are joined for you, in the nine languages. These skills are passive: they work by themselves, without a button in battle. For one with a button, use **Duplicate…**."
+   },
+   {
+    "note": "A save that has something of yours in it needs your mod. Before you stop using the mod, take it off everybody in that save, and save again."
+   },
+   {
+    "p": "Some skills and statuses are part of the program of the game, which knows them by their own name. A copy of those has the text and does nothing. The tool warns you when it looks like one."
+   },
+   {
+    "p": "The tool does not change what belongs to each DLC, and it does not touch scripts. Those can only be edited in **Files**."
+   }
+  ]
+ },
+ {
+  "t": "8. Loot tables, XP and starting groups",
+  "body": [
+   {
+    "h": "Loot tables"
+   },
+   {
+    "p": "A loot table is a list of what can come out. Each time, the game draws **one** of its lines. The tool shows the real chance of each one, worked out from the weights: with weights of 1 and 3, the second comes out three times in four."
+   },
+   {
+    "ol": [
+     "In **Loot**, press **New loot table…** and give it a name, or duplicate one of the game.",
+     "Add what can come out: an item, any item of a kind, something from another table, or nothing. **Nothing** is how you make the rest rarer.",
+     "Set how many, and the quality if you want.",
+     "Press **Use it somewhere…** and choose human enemies, a group of enemies, a class, another table or the chests of the map. Until then, the game does not use it."
+    ]
+   },
+   {
+    "p": "A table can also **draw together with** another one: the lines of both are put together, and one of them is drawn."
+   },
+   {
+    "h": "XP and the highest level"
+   },
+   {
+    "p": "**XP table…**, in **Quick settings**, has the XP for each level. Change it line by line or all at once, and choose the highest level, up to 60. It also has the XP of the professions."
+   },
+   {
+    "note": "The game was made for 15 levels. Above that, companions gain attributes but no new skills, and a save with one of them may not open without the mod. Try it on a copy of your save."
+   },
+   {
+    "h": "Starting groups"
+   },
+   {
+    "p": "**Starting groups…**, in **Quick settings**, has the companies that a new campaign can begin with. Pick one and change its four companions, their professions and what they begin with. The name, the story and the ideas for the name of the company can be written in the nine languages."
+   },
+   {
+    "ul": [
+     "Some groups are locked until you do something in the game. **Open from the start** takes that away. The ones of a DLC still need the DLC.",
+     "Somebody in the group has to be able to come with a shield, such as a Swordsman, a Warrior or a Brute. Without one the game would stop at the screen of a new campaign, so the tool does not save it.",
+     "A Horseman brings a Horse, which takes one of the four places."
+    ]
+   },
+   {
+    "note": "Only new campaigns use this: a company that has already begun stays as it is."
+   }
+  ]
+ },
+ {
+  "t": "9. The map: shops, chests, enemies and factions",
+  "body": [
+   {
+    "p": "Making something is half of it. The other half is letting the player find it."
+   },
+   {
+    "h": "Shops and chests"
+   },
+   {
+    "p": "Pick an item and press **Sell it in shops…**. Search a shop by its name, its town, its region or by what it sells, and tick as many as you want."
+   },
+   {
+    "p": "For chests, open a table in **Loot**, press **Use it somewhere…** and choose **Chests on the map**: all of them, or the ones of one region."
+   },
+   {
+    "h": "An enemy of your own"
+   },
+   {
+    "ol": [
+     "In **Classes**, pick the one closest to what you want and press **Duplicate…**. **Make it a champion** makes a boss of it.",
+     "Change its attributes, skills and equipment. A class of companions has no equipment of its own: press **Give it equipment…**.",
+     "Press **Put it on the map…**, choose a place, what it does there, how strong it is, what it says and who comes along.",
+     "Or press **Make it fight for a faction…**, and it joins the groups that the faction already has."
+    ]
+   },
+   {
+    "h": "A faction of your own"
+   },
+   {
+    "p": "In **Factions**, duplicate one. The new one has its own list of fighters, in **See its fighters**, and you put its groups on the map one by one."
+   },
+   {
+    "note": "Save before you walk to a new enemy for the first time. After you have been near it, that save keeps a copy, and later changes to it no longer show there."
+   }
+  ]
+ },
+ {
+  "t": "10. Creating and installing",
+  "body": [
+   {
+    "p": "**Create res1.pak** checks your mod and asks where it should go. Close Wartales first: nothing is saved while the game is open."
+   },
+   {
+    "ul": [
+     "**Save it somewhere else**: to share it, or to install it later. Copying it to the game folder installs it. Give it another name if you want to keep an older one beside it.",
+     "**Install it in the game**: the tool puts it in the game folder for you.",
+     "**Replace**: when there is a `res1.pak` already, the tool asks before it overwrites it, and keeps a copy in the Backups folder."
+    ]
+   },
+   {
+    "h": "Saves and the Character Editor"
+   },
+   {
+    "p": "The window also says two things about your mod. **Saves**: whether a save played with it will need it, what makes it so, and how to free the save. **Character Editor**: whether that editor opens with your mod in the game, and which of the new things it can give."
+   },
+   {
+    "p": "While you work, **Saves will need the mod** shows up at the bottom as soon as a change ties saves to the mod. Changed numbers never do."
+   },
+   {
+    "h": "The message of the title screen"
+   },
+   {
+    "p": "With a mod on, the game says at the start that some files are damaged. **Title screen message…**, in **Quick settings**, writes something better there, in the nine languages."
+   },
+   {
+    "h": "Taking it out"
+   },
+   {
+    "p": "To take a mod out, press **Open…** and then **Take out**. It goes to Backups, and **Put back** returns it."
+   },
+   {
+    "note": "Close Wartales before installing or taking out a mod: it reads the files only when it starts."
+   }
+  ]
+ },
+ {
+  "t": "11. More than one mod",
+  "body": [
+   {
+    "p": "Use one mod at a time. Nearly every mod changes the same files, and the game only keeps one version of each file: a second mod beside the first would undo it."
+   },
+   {
+    "p": "So put everything that you want in a single mod, and make a single `res1.pak` from it."
+   },
+   {
+    "ol": [
+     "Open one of the mods with **Open…**.",
+     "See what the other one changes: open it too, and press **See every change**.",
+     "Make those changes in the first one and create a new `res1.pak`."
+    ]
+   }
+  ]
+ },
+ {
+  "t": "12. Opening a res1.pak",
+  "body": [
+   {
+    "p": "Press **Open…** and pick a mod from the game folder, or **Open a res1.pak** for a file elsewhere. You can also drop the file on the window. It opens as a copy: the file itself does not change. In the same window, the icons beside **Your mods** rename, duplicate or delete a mod. A deleted one goes to the Removed folder."
+   },
+   {
+    "ul": [
+     "Things changed by the mod are marked **MOD**. **Changed** shows only them.",
+     "Each number shows the original one and the one in the mod.",
+     "**See every change** lists everything that is different from the original game."
+    ]
+   },
+   {
+    "p": "The file has to be whole and made for the version of the game that you have. When it is not, the tool says that it is not compatible or is damaged, and leaves everything as it was."
+   },
+   {
+    "note": "When the mod is not yours, keep it for yourself, or ask the author before sharing it, and give credit."
+   }
+  ]
+ },
+ {
+  "t": "13. Editing files by hand",
+  "body": [
+   {
+    "p": "**Files** shows what is inside the .pak files. This is for what the tool has no field for, such as pictures and scripts."
+   },
+   {
+    "ol": [
+     "Tick the files and press **Unpack**. They go to **Unpacked**, inside **Documents**, **Wartales Modding Tool**.",
+     "Edit them with your own programs and save them in the same place, with the same name.",
+     "Press **Bring my edited files back…**. The tool finds what changed and checks that the game can read it."
+    ]
+   },
+   {
+    "h": "Programs that help"
+   },
+   {
+    "ul": [
+     "For `.cdb`, `.xml` and `.json`: a text editor such as Notepad++ or Visual Studio Code.",
+     "For `.png`: any image editor. Keep the size of the picture and its transparent background."
+    ]
+   },
+   {
+    "note": "Do not use Word. It adds formatting that the game cannot read."
+   }
+  ]
+ },
+ {
+  "t": "14. Inside data.cdb",
+  "body": [
+   {
+    "p": "`data.cdb` is a text file in a format called **JSON**. It is a set of tables, and each table has rows. This is part of a row:"
+   },
+   {
+    "p": "`\"id\": \"TentT3\",`"
+   },
+   {
+    "p": "`\"price\": 99,`"
+   },
+   {
+    "ul": [
+     "On the left is the name, always in quotes. On the right is the value.",
+     "Texts have quotes. Numbers, `true` and `false` do not.",
+     "Decimals use a point: `0.5`, never `0,5`.",
+     "There is a comma between one value and the next, and none after the last one."
+    ]
+   },
+   {
+    "p": "**id** is the name by which the other tables find that row. Do not change it: whatever points to it would point to nothing."
+   },
+   {
+    "p": "In **Edit values**, **Advanced: open the raw data** goes straight to the row of the thing you picked."
+   }
+  ]
+ },
+ {
+  "t": "15. Texts and pictures",
+  "body": [
+   {
+    "p": "For names and descriptions, **Name and texts…** in **Edit values** is the easy way. The other texts of the game are in the `lang` folder of `res.pak`, one file for each language: `lang/export_en.xml` is English, `lang/export_pt-BR.xml` is Brazilian Portuguese."
+   },
+   {
+    "ul": [
+     "Change only what is between the marks: in `<name>Tent</name>`, only `Tent`.",
+     "Keep what is between two pairs of colons, such as `::value::`. The game puts the number there.",
+     "A changed text shows only in the language of its file."
+    ]
+   },
+   {
+    "p": "Most of the pictures are in `assets.pak`: choose it in **Look inside**. A changed picture goes into your `res1.pak` too, with the same path."
+   }
+  ]
+ },
+ {
+  "t": "16. When something goes wrong",
+  "body": [
+   {
+    "h": "The game does not start"
+   },
+   {
+    "p": "Take the mod out with **Open…**, **Take out**. If the game starts again, the problem is in the mod: undo the last things you changed."
+   },
+   {
+    "h": "Nothing changed in the game"
+   },
+   {
+    "ul": [
+     "Close the game completely and start it again.",
+     "See if the file is in the game folder, with the name `res1.pak`.",
+     "See if there is another mod in the game folder, such as a `res2.pak` with the same files. Take it out.",
+     "Some values are only used when the thing is created, so what you already have in a save may keep the old one."
+    ]
+   },
+   {
+    "h": "After a game update"
+   },
+   {
+    "p": "Open your mod in the tool. It says which of your changes no longer fit. Then create the `res1.pak` again: the old one still carries the data from before the update."
+   },
+   {
+    "h": "Your saves"
+   },
+   {
+    "p": "Changing numbers is normally safe. Taking out a mod that added new items or skills can cause trouble in saves that use them. Keep a copy of your save before you try anything big."
+   },
+   {
+    "h": "Back to the original"
+   },
+   {
+    "p": "Take the `res1.pak` out of the game folder. If a mod replaced `res.pak`, use **Verify integrity of game files** in Steam."
+   },
+   {
+    "h": "Found a mistake in the tool?"
+   },
+   {
+    "p": "This is an open beta test, so every report helps. Say which version you have (OBT1, beside the name of the tool), what you did, what you expected and what happened, with the message that you saw. If it is about one mod, its `mod.json` file helps too: it is in **Documents**, **Wartales Modding Tool**, **Mods**, in the folder with the name of the mod."
+   }
+  ]
+ },
+ {
+  "t": "Glossary",
+  "body": [
+   {
+    "ul": [
+     "**.pak**: a file with many files inside, like a zip.",
+     "**res.pak**: the data of the game. This tool never changes it.",
+     "**res1.pak**: the file of a mod, read after `res.pak`.",
+     "**Unpack**: to take files out of a .pak.",
+     "**data.cdb**: the tables with nearly every number and rule.",
+     "**JSON**: the text format of data.cdb.",
+     "**id**: the name of a row, used by the other tables to find it.",
+     "**Table**: a list of things of one kind, such as items or skills.",
+     "**Script**: a small program inside a skill. It can work numbers out by itself.",
+     "**Backup**: a copy kept in case something goes wrong."
+    ]
+   }
+  ]
+ }
+]
