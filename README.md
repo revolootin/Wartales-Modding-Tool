@@ -14,11 +14,11 @@ game's own files are never changed.
 
 ## What's new in OBT2
 
-- **A new look for animals:** with Model, a Ferocious Wolf can pass for a Wolf.
-- **Bigger or smaller fighters:** Model size works for any class.
-- **Reads the values of a mod:** Quick settings show what is already there, whoever wrote it.
-- **Finer control of battles:** the enemies at the start and the reinforcements in each round are now two settings.
-- **Corrected enemy strength:** Strength of enemy groups now does what it says.
+- **Model:** give an animal class the model of another of its kind, such as a Ferocious Wolf with the model of a Wolf.
+- **Model size:** make any class bigger or smaller.
+- **Quick settings:** they show the values already in a mod, whoever wrote it.
+- **Reinforcements:** the enemies at the start and the reinforcements in each round are now two settings.
+- **Fixed:** Strength of enemy groups multiplied more than it said.
 
 The full list is in the [release notes](../../releases).
 
