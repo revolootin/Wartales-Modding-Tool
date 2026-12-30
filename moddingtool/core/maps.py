@@ -63,13 +63,7 @@ function onLeave() {
 }'''
 
 
-# ---- HBSON. An untouched file is written back byte for byte.
-class Tag6:
-    def __eq__(self, o):
-        return isinstance(o, Tag6)
-    __hash__ = object.__hash__
-
-
+# ---- HBSON. An untouched file is written back byte for byte. Tag 0 is the number 0, tag 6 is null.
 class I32(int):
     """A small number that the file has in four bytes."""
 
@@ -130,12 +124,10 @@ def loads(b):
         if t == 3:
             i += 8
             return struct.unpack_from('<d', b, i - 8)[0]
-        if t == 6:
-            return Tag6()
         if t in (7, 11):
             return {} if t == 7 else []
-        if t in (0, 4, 5):
-            return {0: None, 4: True, 5: False}[t]
+        if t in (0, 4, 5, 6):
+            return {0: 0, 4: True, 5: False, 6: None}[t]
         raise Bad('tag %d' % t)
     try:
         v = val()
@@ -164,15 +156,13 @@ def dumps(v, head):
 
     def val(x):
         if x is None or isinstance(x, bool):
-            out.append(0 if x is None else 4 if x else 5)
-        elif isinstance(x, Tag6):
-            out.append(6)
+            out.append(6 if x is None else 4 if x else 5)
         elif isinstance(x, int):
             if isinstance(x, I32) or not 0 <= x <= 255:
                 out.append(2)
                 out.extend(struct.pack('<i', x))
             else:
-                out.extend((1, x))
+                out.extend((1, x) if x else (0,))
         elif isinstance(x, float):
             out.append(3)
             out.extend(struct.pack('<d', x))
@@ -340,8 +330,8 @@ def group(c, texts, spot):
         q['props']['bountyDesc'] = texts['bounty']
     if c['with']:
         q['units']['classes'] = [{'c': x} for x in [c['foe'], *c['with']]]
-    q['movement']['aggroRange'] = None
-    q['battleRules'] = {'modifiers': 4, 'mode': [None]}
+    q['movement']['aggroRange'] = 0
+    q['battleRules'] = {'modifiers': 4, 'mode': [0]}
     hunts = c['does'] == 'hunts'
     e = {'id': c['id'] + 'Npc', '$cdbtype': 'element', 'npc': {'unit': c['foe'], 'name': texts['name'], 'flags': 65536},
          'dialog': [{'text': texts['says'], 'choices': [] if hunts else [{'verb': 'DlgAttack', 'props': {}}], 'props': {}, 'id': 'Start', 'notes': ''}],

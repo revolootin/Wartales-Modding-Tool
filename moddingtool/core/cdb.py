@@ -166,7 +166,11 @@ class Doc:
             f = dict(path=path, v=v, cols=cols, options=None, rm=bool(c and c.get('opt')) and path[-1] not in KEEP)
             if c is None and t is None:
                 t = 'bool' if isinstance(v, bool) else 'float' if isinstance(v, (int, float)) else None
-            if t == 'ref':
+            if sheet == 'unitClass' and path == MODEL:
+                if not body(v):
+                    return
+                t = 'model'
+            elif t == 'ref':
                 if not isinstance(v, str) or len(path) < 2 or path[-1] in KEEP or arg not in self.sheets:
                     return
                 f['table'] = arg
@@ -310,6 +314,10 @@ class Doc:
     def _fit(self, sh, c, v):
         t, arg = kind_of(c)
         n = c['name']
+        if sh == 'unitClass' and [n] == MODEL:
+            if not isinstance(v, str):                       # which models fit is asked in api._put
+                raise ValueError(v)
+            return v
         if t == 'bool':
             if not isinstance(v, bool):
                 raise ValueError(v)
@@ -428,6 +436,46 @@ class Doc:
 
 KEEP = {'feature'}                                           # which DLC a row belongs to: not for this tool
 KINDS = {'2': 'bool', '3': 'int', '4': 'float', '5': 'enum', '6': 'ref', '10': 'flags'}
+
+
+MODEL = ['model']                                            # of a class: what its fighters look like
+# The game takes the movements of a model from its folder, so a class can only look like others with the same movements. People are
+# not here: their model is the weapon that they hold.
+BODIES = {'Bear', 'Beastspawn', 'Boar', 'Mosquito', 'Plagued', 'Rats', 'Saurian', 'Smilodon', 'Wolf'}
+
+
+def body(model):
+    """Models with the same body can take each other's place. None: the tool does not change this one."""
+    d = model.split('/') if isinstance(model, str) else ()
+    if len(d) != 3 or d[0] != 'chars' or d[1] not in BODIES or d[2] == 'Nest.prefab':
+        return None
+    return d[1], next((x for x in ('Crawler', 'Molerat') if x in d[2]), '')
+
+
+def models(doc, model):
+    """{model: the first class that has it} of every class that this one can look like."""
+    out, b = {}, body(model)
+    for k, r in doc.rows('unitClass').items() if b else ():
+        if body(r.get('model')) == b:
+            out.setdefault(r['model'], k)
+    return out
+
+
+SCALE = ['props', 'modelScale']                              # how much bigger a class is drawn than its model
+MADE = {'chars/Mosquito/Model.prefab': .1}                   # this model was made ten times too big: the game's own scale puts it right
+
+
+def usual(row):
+    """The size the game gives a class that has no scale of its own."""
+    f = value(row, ['props', 'flags'])
+    f = f if isinstance(f, int) else 0
+    return 1.3 if f >> 3 & 1 else 1.2 if f >> 23 & 1 else 1  # IsChampion, IsBoss
+
+
+def size(row):
+    """How big a class is in the game, 1 being the size its model was made for."""
+    v = value(row, SCALE)
+    return round(v / MADE.get(row.get('model'), 1), 4) if NUMBER(v) else usual(row)
 
 
 def col_type(c):

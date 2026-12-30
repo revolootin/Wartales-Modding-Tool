@@ -112,6 +112,13 @@ def times(at, whole=False, least=None, most=None, over=False):
     return plan
 
 
+def strength(b, now, v):
+    """The strength of a group is a base times 1 + (GlobalFightDifficulty - 1) + PowerFactor_Level + (PowerDifficultyFactor - 1), the last one
+    by how hard the group is (Group.getGenPowerTargetBonus). For v times the strength, each part of that sum has to grow v times."""
+    return times(const('GlobalFightDifficulty', 'PowerFactor_Level'))(b, now, v) \
+        + [(s, k, p, x if v == 1 else neat(1 + (x - 1) * v)) for s, k, p, x in const('PowerDifficultyFactor')(b, now)]
+
+
 def exact(at, unit=1):
     """Every place gets v itself (v / unit: a share of 100). std: what it is before the changes, when it is the same in all."""
     def plan(b, now, v):
@@ -237,6 +244,8 @@ def level_cap(b, now, v):
 
 # ---- the settings: (id, name, help, kind, lowest, highest, step, as in the game, unit, plan, more)
 # kinds: x multiplier, n number, on yes or no, pick one of options. more: warn, tried (in the game), back, go (where to look)
+DIFFICULTIES = [N('Novice'), N('Experienced'), N('Expert'), N('Extreme')]      # Combat Difficulty, in the words of the game
+CLEVER = [0, 1, 1, 2, 3]                                                       # how many enemies each option of AI makes clever
 AI = [N('Nobody'), N('Seasoned enemies'), N('Leaders'), N('Seasoned enemies and leaders'), N('Everybody')]
 
 
@@ -253,13 +262,14 @@ def on(i, n, d, plan=None, **more):
 
 
 def pick(i, n, d, at):
-    return dict(id=i, n=n, d=d, kind='pick', std=None, options=AI, plan=lambda b, now, v: [(s, k, p, v - 1) for s, k, p, _ in at(b, now)])
+    return dict(id=i, n=n, d=d, kind='pick', std=None, options=AI, plan=lambda b, now, v: [(s, k, p, v - 1) for s, k, p, _ in at(b, now)],
+                each=lambda b: [x + 1 for *_, x in at(b, b)])
 
 
 C, X = const, times
 GROUPS = [
  (N('Battles'), 'sword', [
-  x('enemies', N('Strength of enemy groups'), N('Lower means fewer and weaker enemies, higher means more and stronger ones. For Adaptive Exploration.'), .2, 3, .05, X(C('GlobalFightDifficulty', 'PowerDifficultyFactor'))),
+  x('enemies', N('Strength of enemy groups'), N('Lower means fewer and weaker enemies, higher means more and stronger ones. For Adaptive Exploration.'), .2, 3, .05, strength),
   x('regions', N('Least strength in each region'), N('In Region-locked Exploration, enemies are never weaker than a share of your own strength. 0 takes that away.'), 0, 1.5, .05, X(C('RegionMinPower'))),
   n('most', N('Most enemies for each of yours'), N('The limit of enemies in a battle, for each one in your company.'), .5, 4, .1, 2, exact(C('MaxEnemiesFactor')), '×'),
   x('health', N('Health of enemies'), N('Each point of Constitution gives enemies this much more Health. Yours does not change.'), .5, 4, .1, X(C('ConstitutionToHealth'))),
@@ -270,16 +280,17 @@ GROUPS = [
   x('seasoned', N('Seasoned enemies and enemies with a Helmet'), N('How often they appear in a group.'), .5, 4, .25, often(C('SkilledUnit_Ratio', 'HelmetUnit_Ratio'))),
   x('riders', N('Enemies on horseback'), N('The chance of an enemy to ride. Bandit Wrongdoers ride always, whatever the number here.'), 0, 4, .1, X(C('HorseUnit_ProbaByLevelValues'), most=1)),
   on('wrongdoers', N('Bandit Wrongdoers do not always ride'), N('They get the same chance as the others.'), without('groupType', ['props', 'horse', 'forceClassAssign'], lambda a: a.get('allow'))),
-  x('help', N('Reinforcements of the enemy'), N('How many join the battle later.'), 0, 2, .05, X(C('EnemiesRenfortFactor', 'RenfortsBattleFactor'))),
+  x('start', N('Enemies at the start of the battle'), N('How many are there from the beginning, compared with your company. The others of the group come later, as reinforcements.'), .5, 3, .05, X(C('EnemiesRenfortFactor'))),
+  x('help', N('Reinforcements in each round'), N('How many of them come at a time. Higher brings them sooner, not more of them. Your own reinforcements follow it too.'), .25, 2, .05, X(C('RenfortsBattleFactor'))),
   x('guards', N('Reinforcements of the Guards'), N('The chance of more Guards when you are Wanted.'), 0, 2, .05, X(C('GuardRenfort_FirstRound', 'GuardRenfort_SecondRound'), most=1)),
   on('troop', N('Guards without their troop traits'), N('The Guards, the ones of Belerion and the noble ones lose the traits that they get by level.'), without('unitPattern', ['passiveSkills'], lambda a: True, ('Guard', 'GuardBelerion', 'NobleGuard'))),
   n('flee', N('Morale at which enemies flee'), N('Higher makes them flee sooner, so battles end earlier.'), 20, 100, 1, 85, exact(C('MoraleForEnemyFlee'))),
-  pick('think', N('Enemies that think before acting'), N('Who looks for the best move in the battle. The same for every difficulty.'), C('EnemyReasoning')),
-  pick('avoid', N('Enemies that avoid danger'), N('Who walks around traps and burning ground. The same for every difficulty.'), C('EnemyAvoidZone')),
+  pick('think', N('Enemies that think before acting'), N('Who looks for the best move in the battle. Your choice counts for every Combat Difficulty.'), C('EnemyReasoning')),
+  pick('avoid', N('Enemies that avoid danger'), N('Who walks around traps and burning ground. Your choice counts for every Combat Difficulty.'), C('EnemyAvoidZone')),
   n('injury', N('Health below which a companion is injured'), N('Lower means fewer injuries.'), 0, 80, 5, 50, exact(C('InjurySmallHpPercent')), '%'),
   x('grief', N('Morale lost when somebody falls'), N('Also the part that grows with each death.'), 0, 2, .1, X(C('MoraleLostOnDie', 'MoraleLostIncreaseOnEachDeath'), True)),
   x('torch', N('Light of torches'), N('How far they show the way in dark places.'), 1, 4, .25, X(both(bonus('Torch', 'LightVision'), bonus('TorchRuins', 'LightVision'), bonus('BackAccTorch', 'LightVisionBonus')), True)),
-  n('camera', N('How far the camera goes in battle'), N('Higher shows more of the battlefield.'), 30, 120, 5, 40, exact(C('CameraMaxDistance')))]),
+  n('camera', N('How far the camera goes in battle'), N('Higher shows more of the battlefield, but the game blurs what is more than 50 away from the camera. Up to 45, the middle of the battle stays sharp.'), 30, 50, 5, 40, exact(C('CameraMaxDistance')))]),
  (N('Loot and money'), 'chest', [
   x('drops', N('Gear from defeated enemies'), N('The chance of an enemy to leave a weapon or a piece of armour.'), 0, 10, .25, X(C('LootEquipDropProba', 'LootEquipDropProbaProgression'), most=1)),
   n('caravan', N('Chest of a defeated caravan'), N('The chance that it is left for you.'), 0, 100, 5, 70, exact(C('CaravanDropChestProba'), 100), '%'),
@@ -388,6 +399,24 @@ def other(i):
     """Some value of a setting that is not the game's own."""
     s = ALL[i]
     return True if s['kind'] == 'on' else 0 if s['kind'] == 'pick' else s['hi']
+
+
+def found(i, b, now):
+    """The value of a setting that gives exactly the numbers that are there now, whoever wrote them; None when there is none."""
+    s = ALL[i]
+    same = lambda v: fits(i, v) and all(value(now.rows(t).get(k) or {}, p) == x for t, k, p, x in s['plan'](b, now, v))
+    if s['kind'] == 'on':
+        return True if same(True) else None
+    if s['kind'] == 'pick':
+        return next((v for v in range(len(s['options'])) if same(v)), None)
+    # the steps of the control, and what the numbers themselves say
+    L = {round(s['lo'] + j * s['step'], 4) for j in range(int((s['hi'] - s['lo']) / s['step'] + 1.5))}
+    for t, k, p, x in back(i, b, now)[:40]:
+        y = value(now.rows(t).get(k) or {}, p)
+        if num(x) and num(y) and x != y:
+            L |= {round(z, d) for d in (0, 1, 2, 3) for z in ([y / x] if x else []) + ([x / y] if y else []) + [y, y * 100, y - x]}
+    L = sorted((neat(v) for v in L if s['lo'] <= v <= s['hi']), key=lambda v: (len('%g' % v), v))
+    return next((v for v in L if same(v)), None)
 
 
 def back(i, b, now):

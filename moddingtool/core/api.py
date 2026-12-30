@@ -40,6 +40,7 @@ MINE = COPIES + ('trait', 'unitPattern')                     # what a mod can ad
 MOD_PAK = re.compile(r'res\d+\.pak', re.I)
 MANY = 3000                  # a data.cdb with up to this many changes is kept as changes, not as a file
 CDB = 'data.cdb'
+SMALLEST, BIGGEST = .1, 5      # of a model: times the size it was made for
 TABLES = {'item': N('Items'), 'skill': N('Skills'), 'status': N('Statuses'), 'trait': N('Traits'), 'unitClass': N('Classes'),
           'craft': N('Recipes'), 'loot': N('Loot'), 'counter': N('Titles'), 'constant': N('Game rules'),
           'groupType': N('Factions'), 'unitPattern': N('Fighters of a faction'), 'startChoice': N('Starting groups')}
@@ -57,7 +58,8 @@ MISTAKES = {
 TEXTED = ('item', 'skill', 'status', 'trait', 'unitClass', 'counter', 'groupType', 'startChoice')
 BAD_NAME = N('This name cannot be used in a .pak file: it is too long, or has a sign that is not allowed. Give the file or the folder another name.')
 ICONS = 'chareditor/banner_icons.json'                       # the mark that the Character Editor puts in its own file
-ICON = re.compile(r'assets/outdoor/camp/Banner_Camp/Logo/Logo_\d+_Albedo\.png')
+ICON = re.compile(r'assets/(?:outdoor/camp/Banner_Camp/Logo/Logo_\d+_Albedo\.png|interior/furnitures/DLC_fief/Fief_Banners_Logo/Fief_Banner_Logo_\d+\.png|'
+                  r'outdoor/belerion/boat/worldmap/player/sails_ship/sails_masks/\w+/\w+/\w+_Sails_Logo_\d+_Albedo\.jpg)')
 ON_MAP = ('group', 'element')                                # texts of the things of the map: not rows of data.cdb
 CHAMPION = ('CantMakePrisoner', 'IsChampion', 'NoEquipDrop', 'ForceDropWeapon')      # flags of the game's own champions
 PLAYABLE = ('CanRecruit', 'IsSpecialized', 'IsLocked')       # with one of them a class is offered to companions
@@ -197,7 +199,7 @@ class Api:
         self._home = home or os.path.join(mods.documents(), 'Wartales Modding Tool')
         self._game = game
         self._orig = self._van = self._base = self._now = self._view = self._mod = None
-        self._undo, self._redo, self._lines, self._paks, self._rev, self._spots = [], [], {}, {}, 0, None
+        self._undo, self._redo, self._lines, self._paks, self._rev, self._spots, self._found = [], [], {}, {}, 0, None, {}
         self._clean, self._news, self._fine, self._checking = None, [], set(), threading.Lock()
         self._told = self._warned = self._lost = self._kept = self._chosen = None
         self._tongues, self._seen, self._codes, self._texted, self._built = {}, {}, None, set(), None
@@ -437,7 +439,7 @@ class Api:
         E = [e for e in m.edits if (e['s'], e['k'], tuple(e['p'])) not in under] if under else m.edits
         return dict(mod=m.name, mods=[n for n in mods.names(self._home) if n != m.name], undo=bool(self._undo), redo=bool(self._redo), news=self._news,
                     edits=[self._edit_row(e) for e in E[-SHOWN:]], total=len(E),
-                    easy=[dict(id=i, n=tr(quick.ALL[i]['n']), v=self._quick_word(i, m.easy[i])) for i in on],
+                    easy=[dict(id=i, n=tr(quick.ALL[i]['n']), v=self._quick_word(i, v)) for i, v in on.items()],
                     texts=[dict(s=s, k=k, n=self._view.name(s, k), langs=sorted(set(l))) for (s, k), l in texts.items() if (s, k) not in mine and s not in ON_MAP][:SHOWN],
                     new=[dict(s=w['s'], k=w['k'], n=self._view.name(w['s'], w['k'])) for w in m.new if not self._hidden(w)],
                     touched=[list(x) for x in dict.fromkeys((e['s'], e['k']) for e in m.edits + m.texts if e['s'] not in ON_MAP)],
@@ -460,12 +462,16 @@ class Api:
         label = f.get('label') or (L or {}).get('label') or self._view.list_label([x for x in p if isinstance(x, str)])
         if s == starts.S and p == starts.LOCK:
             return dict(s=s, k=k, p=p, n=d['n'], tier=0, line=None, tok=None, label=tr('Open from the start'), o=tr('No'), v=tr('Yes'))
+        if f.get('kind') == 'scale':
+            return dict(s=s, k=k, p=p, n=d['n'], tier=0, line=None, tok=None, label=label, o=cdb.size(self._base.rows(s)[k]), v=f['v'])
         return dict(s=s, k=k, p=p, n=d['n'], tier=d['tier'], line=f.get('line'), tok=f.get('tok'), label=label,
                     o=self._shown(f, old(e)), v=tr('changed') if isinstance(old(e), list) and isinstance(new(e), list) and len(old(e)) == len(new(e)) else self._shown(f, new(e)))
 
     def _gone_field(self, e):
         """A value that was taken out, as it was."""
         s, k, p = e['s'], e['k'], e['p']
+        if s == 'unitClass' and p == cdb.SCALE:
+            return None                                      # every class has a size
         f = next((f for f in self._base.fields(s, k) if f['path'] == p and f['v'] is not None), None) if k in self._base.rows(s) else None
         if not f:
             return None
@@ -481,11 +487,18 @@ class Api:
         if isinstance(v, list):
             return tr('1 line') if len(v) == 1 else tr('%s lines', len(v))
         o = f.get('options')
+        if f.get('kind') == 'model':
+            return self._model(v)
         if f.get('kind') == 'flags' and o and isinstance(v, int):
             return ', '.join(x for i, x in enumerate(o) if v >> i & 1) or '–'
         if f.get('table') and isinstance(v, str):
             return self._view.link(f['table'], v)
         return o[v] if o and isinstance(v, int) and 0 <= v < len(o) else v
+
+    def _model(self, v):
+        """A model by the class of the original game that has it."""
+        k = cdb.models(self._van, v).get(v)
+        return self._view.link('unitClass', k) if k else str(v).split('/')[-1].partition('.')[0]
 
     def _lists(self):
         t = [n for n in self._now.tables() if n not in CATS]
@@ -524,6 +537,8 @@ class Api:
         d['fields'] += [f for e in mine if 'v' not in e and (f := self._gone_field(e))]
 
         def was(row, f):
+            if f['kind'] == 'scale':
+                return None if row is None else cdb.size(row)
             v = value(row, f['p']) if row is not None else GONE
             if v is GONE and f['kind'] == 'flags' and row is not None:
                 return 0
@@ -535,6 +550,9 @@ class Api:
             f['b'], f['o'] = (f['v'], f['v']) if f['inlist'] else (was(base, f), was(van, f))
             if f['kind'] == 'ref':
                 f['on'] = self._view.link(f['table'], f['o']) if isinstance(f['o'], str) else None
+            if f['kind'] == 'model':
+                f['models'] = [[m, self._model(m)] for m in dict.fromkeys([*cdb.models(self._van, f['v']), *(x for x in (f['o'], f['b'], f['v']) if x)])]
+        d['fields'] = [f for f in d['fields'] if f['kind'] != 'model' or len(f['models']) > 1]
         for L in d['lists']:
             o = value(van, L['p']) if van is not None else GONE
             L['ch'] = L['p'] in whole
@@ -603,6 +621,10 @@ class Api:
         c, _ = self._now.at(s, p)
         kind, _ = cdb.kind_of(c)
         there = value(row, p)
+        if s == 'unitClass' and p == cdb.MODEL:
+            if not cdb.body(v) or v not in cdb.models(self._van, there) and v != value(base, p):
+                raise Lost(k)
+            kind = 'model'
         if p[0] in cdb.SKIP or any(x in cdb.KEEP for x in p) or not isinstance(value(row, p[:-1]) if len(p) > 1 else row, (dict, list)) \
                 or c is None and there is GONE or not (s == starts.S and p == starts.LOCK and v is GONE) and c is not None and not kind and cdb.col_type(c) != '8' or kind == 'ref' and len(p) < 2 and p != ['includes'] \
                 or isinstance(p[-1], int):
@@ -715,6 +737,8 @@ class Api:
 
         def go():
             try:
+                if s == 'unitClass' and p in (cdb.MODEL, cdb.SCALE):
+                    return self._figure(k, p, v)
                 self._put(s, k, p, v)
                 for q in self._same_number(s, k, p):
                     if p[-1] == 'value':                     # the text says "reduced by 5": without its sign
@@ -727,6 +751,22 @@ class Api:
                 c, _ = self._now.at(s, p)
                 raise Problem(tr('Only whole numbers work here.') if cdb.kind_of(c)[0] == 'int' else tr('This number does not work here.')) from None
         return self._change(s, k, go)
+
+    def _figure(self, k, p, v):
+        """The model of a class, or its size. Another model keeps the size that the class has."""
+        s, row = 'unitClass', lambda: self._now.rows('unitClass')[k]
+        if k not in self._now.rows(s):
+            raise Lost(k)
+        big, was = v, row().get('model')
+        if p == cdb.MODEL:
+            big = cdb.size(row())
+            self._put(s, k, p, v)
+            if cdb.MADE.get(was, 1) == cdb.MADE.get(v, 1):
+                return
+        elif not cdb.NUMBER(v) or not SMALLEST <= v <= BIGGEST:
+            raise Problem(tr('The size goes from %s to %s.', SMALLEST, BIGGEST))
+        plain = value(self._base.rows(s)[k], cdb.SCALE) is GONE and big == cdb.usual(row()) and cdb.MADE.get(row().get('model'), 1) == 1
+        self._put(s, k, cdb.SCALE, GONE if plain else round(big * cdb.MADE.get(row().get('model'), 1), 4))
 
     @call
     def take_value(self, s, k, p):
@@ -776,6 +816,8 @@ class Api:
         shown = [L['p'] for L in self._look(s, k)['lists']]
         out = []
         for a in self._now.addable(s, k):
+            if s == 'unitClass' and a['path'] == cdb.SCALE:
+                continue                                     # Model size, always there
             n = a['path'][-1]
             out.append(dict(p=a['path'], n=self._view.word(n), id=n, used=a['used'], kind=a['kind'], table=a['table']))
         for L in self._now.lists(s, k):
@@ -924,7 +966,7 @@ class Api:
             row = self._now.rows(s)[k]
             for f in self._now.fields(s, k):
                 p = f['path']
-                if any(isinstance(x, int) for x in p) or f['kind'] == 'ref':
+                if any(isinstance(x, int) for x in p) or f['kind'] in ('ref', 'model') or s == 'unitClass' and p == cdb.SCALE:
                     continue
                 e = out.get(tuple(p))
                 if e is None:
@@ -1000,17 +1042,38 @@ class Api:
 
     # ---- quick settings: one control for what is in many places (quick.py)
     def _quick_on(self):
-        """(the settings whose changes are all still there, the places of those changes)."""
-        m, on, under = self._mod, [], set()
+        """({setting: value} whose changes are all there, the places of those changes): the ones used here, and the ones that give exactly
+        what somebody else wrote number by number (a res1.pak that was opened, or Edit values)."""
+        m, on, under = self._mod, {}, set()
         for i, v in m.easy.items():
             try:
                 P = quick.plan(i, self._base, self._now, v)
             except (KeyError, ValueError, IndexError, TypeError):
                 continue                                     # another version of the game, or a mod that took a line out
             if all(same(value(self._now.rows(s).get(k) or {}, p), x) for s, k, p, x in P):
-                on.append(i)
+                on[i] = v
                 under |= {(s, k, tuple(p)) for s, k, p, _ in P}
+        for i, L in self._quick_hand(on).items():
+            if all((s, k, tuple(p)) in under for s, k, p in L):
+                continue                                     # another setting explains them already
+            key = i, json.dumps([[s, k, p, self._now.rows(s).get(k)] for s, k, p in L], default=str)
+            if key not in self._found:
+                try:
+                    self._found[key] = quick.found(i, self._base, self._now)
+                except (KeyError, ValueError, IndexError, TypeError):
+                    self._found[key] = None
+            if self._found[key] is not None:
+                on[i] = self._found[key]
+                under |= {(s, k, tuple(p)) for s, k, p, _ in quick.plan(i, self._base, self._now, on[i])}
         return on, under
+
+    def _quick_hand(self, on):
+        """{setting: its places that are not as before}, of the settings that are not in use."""
+        at, _ = self._quick_spots()
+        hand = {i for e in self._mod.edits for p, i in at.get((e['s'], e['k']), ()) if within(e['p'], p) or within(p, e['p'])} - set(on)
+        # two settings can share a place: what counts is whether this one finds its own as it was
+        out = {i: [(s, k, p) for s, k, p, x in quick.back(i, self._base, self._now) if not same(value(self._now.rows(s).get(k) or {}, p), x)] for i in quick.ALL if i in hand}
+        return {i: L for i, L in out.items() if L}
 
     def _quick_spots(self):
         """{(table, row): [(path, setting)]}: every place that some setting changes; and the settings of the mod's own data.cdb."""
@@ -1044,10 +1107,8 @@ class Api:
 
     def _quick(self):
         on, _ = self._quick_on()
-        at, mod = self._quick_spots()
-        hand = {i for e in self._mod.edits for p, i in at.get((e['s'], e['k']), ()) if within(e['p'], p) or within(p, e['p'])} - set(on)
-        # two settings can share a place: what counts is whether this one finds its own as it was
-        hand = {i for i in hand if any(not same(value(self._now.rows(s).get(k) or {}, p), x) for s, k, p, x in quick.back(i, self._base, self._now))}
+        _, mod = self._quick_spots()
+        hand = self._quick_hand(on)
         out = []
         for t, icon, L in quick.GROUPS:
             rows = []
@@ -1057,20 +1118,32 @@ class Api:
                     x = s['plan'].std(self._base)
                     std = x if x is not None else std
                 r = {x: s[x] for x in ('id', 'kind', 'lo', 'hi', 'step', 'unit', 'xp', 'tried') if x in s}
-                r.update(n=tr(s['n']), d=tr(s['d']), std=std, v=self._mod.easy[i] if i in on else std,
+                r.update(n=tr(s['n']), d=tr(s['d']), std=std, v=on.get(i, std),
                          st='on' if i in on else 'hand' if i in hand else 'mod' if i in mod else '')
                 if s.get('warn'):
                     r['warn'] = tr(s['warn'])
                 if s.get('options'):
                     r['options'] = [tr(x) for x in s['options']]
+                    r.update(self._quick_each(s, on.get(i)))
                 rows.append(r)
             if icon == quick.AUTO['group']:
-                v = all(i in on and self._mod.easy[i] == x for i, x in quick.AUTO['v'].items())
+                v = all(on.get(i) == x for i, x in quick.AUTO['v'].items())
                 rows.insert(0, dict(id=quick.AUTO['id'], kind='on', n=tr(quick.AUTO['n']), d=tr(quick.AUTO['d']), std=False, v=v, st='on' if v else ''))
             out.append(dict(t=tr(t), i=icon, rows=rows))
         sets = [dict(n=n, v=v, d=', '.join('%s %s' % (tr(quick.ALL[i]['n']), self._quick_word(i, x)) for i, x in v.items()),
-                     on=all(i in on and self._mod.easy[i] == x for i, x in v.items())) for n, v in self._sets().items()]
+                     on=all(on.get(i) == x for i, x in v.items())) for n, v in self._sets().items()]
         return dict(groups=out, sets=sets, used=len(on))
+
+    def _quick_each(self, s, v):
+        """What an option is in the game in each Combat Difficulty, and a warning when the choice makes one of them easier."""
+        L = s['each'](self._base)
+        if len(L) != len(quick.DIFFICULTIES) or not all(x in range(len(quick.AI)) for x in L):
+            return {}
+        r = dict(each=[[tr(quick.DIFFICULTIES[j]), tr(quick.AI[x])] for j, x in enumerate(L)])
+        less = [tr(quick.DIFFICULTIES[j]) for j, x in enumerate(L) if v is not None and quick.CLEVER[v] < quick.CLEVER[x]]
+        if less:
+            r['warn'] = tr('Fewer enemies do this than in the game, so battles get easier in: %s.', ', '.join(less))
+        return r
 
     def _sets(self):
         """{name: {setting: value}}: the sets of settings that the player kept, for any mod. The file can be edited by hand."""
@@ -1087,7 +1160,7 @@ class Api:
             raise Problem(tr('Give the set a name.'))
         if not on:
             raise Problem(tr('No setting is in use yet: there is nothing to keep.'))
-        self._setting(sets=dict(self._sets(), **{name: {i: self._mod.easy[i] for i in on}}))
+        self._setting(sets=dict(self._sets(), **{name: dict(on)}))
         return dict(quick=self._quick())
 
     @call
@@ -1118,8 +1191,9 @@ class Api:
                     continue
                 self._puts(quick.plan(i, self._base, self._now, v))
                 m.easy[i] = v
-            if 'cap' in values and 'xp' in on and 'xp' in m.easy and 'xp' not in values:     # the new levels cost as much more as the others
-                self._puts(quick.plan('xp', self._base, self._now, m.easy['xp']))
+            if 'cap' in values and 'xp' in on and 'xp' not in values:     # the new levels cost as much more as the others
+                self._puts(quick.plan('xp', self._base, self._now, on['xp']))
+                m.easy['xp'] = on['xp']
         except Exception as e:
             m.back_to(before)
             self._rebuild()
@@ -1142,7 +1216,7 @@ class Api:
         if i not in quick.ALL and not auto:
             raise Lost(i)
         P = [x for j, v in quick.AUTO['v'].items() for x in quick.plan(j, self._base, self._now, v)] if auto \
-            else quick.plan(i, self._base, self._now, self._mod.easy.get(i, quick.other(i)))
+            else quick.plan(i, self._base, self._now, self._quick_on()[0].get(i, quick.other(i)))
         out = []
         for s, k, p, _ in P[:SHOWN]:
             b, v = (value(D.rows(s).get(k) or {}, p) for D in (self._base, self._now))
@@ -2057,7 +2131,7 @@ class Api:
     def _absorb(self, d):
         """Takes differences in as changes of the mod: all of them or none."""
         before = self._mod.state()
-        if all(x['p'] and x['what'] in ('value', 'list') for x in d):
+        if all(x['p'] and (x['what'] in ('value', 'list') or x['s'] == 'unitClass' and x['p'] == cdb.MODEL) for x in d):
             try:
                 for x in d:
                     v = GONE if x['n'] is None else x['n']
@@ -2641,6 +2715,10 @@ class Api:
             names = names.split(',')
             on = lambda v: ', '.join(View._flag(n) for i, n in enumerate(names) if (v or 0) >> i & 1) or '–'
             return dict(o=on(d['o']), n=on(d['n']))
+        if d['s'] == 'unitClass' and d['p'] == cdb.SCALE:
+            return dict(o=str(cdb.size(self._van.rows(d['s'])[d['k']])), n=str(cdb.size(self._now.rows(d['s'])[d['k']])))
+        if d['s'] == 'unitClass' and d['p'] == cdb.MODEL and cdb.body(d['o']) and cdb.body(d['n']):
+            return dict(o=self._model(d['o']), n=self._model(d['n']))
         return dict(o=self._short(d['o']), n=self._short(d['n']))
 
     @staticmethod

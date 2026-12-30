@@ -3,7 +3,7 @@
   "t": "1. How a Wartales mod works",
   "body": [
    {
-    "note": "**This is OBT1, an open beta test.** It was checked on copies of the game files, but it has hardly been tried in real campaigns, so you may find mistakes. Before you play with a mod, copy the `save` folder, which is inside the game folder, and try the mod in a new campaign first."
+    "note": "**This is OBT2, an open beta test.** It was checked on copies of the game files, but it has hardly been tried in real campaigns, so you may find mistakes. Before you play with a mod, copy the `save` folder, which is inside the game folder, and try the mod in a new campaign first."
    },
    {
     "p": "Wartales keeps its data in big files that end in **.pak**. The one that matters most is `res.pak`: the numbers, the rules and the texts of the game are in it."
@@ -94,7 +94,7 @@
      "**Skills**: what skills do, their Valour Points cost and the rounds they take to recharge.",
      "**Statuses**: effects such as burning or bleeding.",
      "**Traits**: the good and bad traits of companions.",
-     "**Classes**: attributes and skills of companions and enemies.",
+     "**Classes**: attributes and skills of companions and enemies, the look of the animals (**Model**) and the size of any class (**Model size**).",
      "**Factions**: the groups of the map, their fighters and what they drop.",
      "**Recipes**: what each thing takes to be made.",
      "**Loot**: what can be found, how much, and how likely it is.",
@@ -485,7 +485,7 @@
     "h": "Found a mistake in the tool?"
    },
    {
-    "p": "This is an open beta test, so every report helps. Say which version you have (OBT1, beside the name of the tool), what you did, what you expected and what happened, with the message that you saw. If it is about one mod, its `mod.json` file helps too: it is in **Documents**, **Wartales Modding Tool**, **Mods**, in the folder with the name of the mod."
+    "p": "This is an open beta test, so every report helps. Say which version you have (OBT2, beside the name of the tool), what you did, what you expected and what happened, with the message that you saw. If it is about one mod, its `mod.json` file helps too: it is in **Documents**, **Wartales Modding Tool**, **Mods**, in the folder with the name of the mod."
    }
   ]
  },

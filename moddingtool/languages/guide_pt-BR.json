@@ -3,7 +3,7 @@
   "t": "1. Como funciona um mod do Wartales",
   "body": [
    {
-    "note": "**Esta é a OBT1, um teste beta aberto.** Ela foi verificada em cópias dos arquivos do jogo, mas quase não foi testada em campanhas de verdade, então você pode encontrar erros. Antes de jogar com um mod, copie a pasta `save`, que fica dentro da pasta do jogo, e teste o mod primeiro em uma campanha nova."
+    "note": "**Esta é a OBT2, um teste beta aberto.** Ela foi verificada em cópias dos arquivos do jogo, mas quase não foi testada em campanhas de verdade, então você pode encontrar erros. Antes de jogar com um mod, copie a pasta `save`, que fica dentro da pasta do jogo, e teste o mod primeiro em uma campanha nova."
    },
    {
     "p": "O Wartales guarda os dados em arquivos grandes que terminam em **.pak**. O mais importante é o `res.pak`: nele estão os números, as regras e os textos do jogo."
@@ -94,7 +94,7 @@
      "**Habilidades**: o que as habilidades fazem, o custo em Pontos de Valor e as rodadas para recarregar.",
      "**Status**: efeitos como queimadura ou sangramento.",
      "**Características**: as boas e as ruins dos acompanhantes.",
-     "**Classes**: atributos e habilidades dos acompanhantes e dos inimigos.",
+     "**Classes**: atributos e habilidades dos acompanhantes e dos inimigos, a aparência dos animais (**Modelo**) e o tamanho de todos (**Tamanho do modelo**).",
      "**Facções**: os grupos do mapa, os combatentes e o que deixam cair.",
      "**Receitas**: o que cada coisa pede para ser feita.",
      "**Espólios**: o que pode ser encontrado, quanto e com que chance.",
@@ -485,7 +485,7 @@
     "h": "Encontrou um erro na ferramenta?"
    },
    {
-    "p": "Este é um teste beta aberto, então todo relato ajuda. Diga qual é a sua versão (OBT1, ao lado do nome da ferramenta), o que você fez, o que esperava e o que aconteceu, com a mensagem que apareceu. Se for sobre um mod específico, o arquivo `mod.json` dele também ajuda: fica em **Documentos**, **Wartales Modding Tool**, **Mods**, na pasta com o nome do mod."
+    "p": "Este é um teste beta aberto, então todo relato ajuda. Diga qual é a sua versão (OBT2, ao lado do nome da ferramenta), o que você fez, o que esperava e o que aconteceu, com a mensagem que apareceu. Se for sobre um mod específico, o arquivo `mod.json` dele também ajuda: fica em **Documentos**, **Wartales Modding Tool**, **Mods**, na pasta com o nome do mod."
    }
   ]
  },

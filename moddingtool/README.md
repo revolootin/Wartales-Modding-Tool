@@ -1,4 +1,4 @@
-# Wartales Modding Tool (OBT1)
+# Wartales Modding Tool (OBT2)
 
 **This is an open beta test.** It was checked on copies of the game files, but it has hardly been tried in real campaigns, so you may find
 mistakes. Before you play with a mod, copy the `save` folder inside the game folder, and try the mod in a new campaign first.
@@ -10,11 +10,12 @@ Make your own mods for Wartales, as a small `res1.pak` that never touches the ga
 3. Click **Create res1.pak** and choose where it goes.
 
 **It also does this**
-- **Quick settings**: 96 settings for enemies, money, travel, levels, prisoners, horses and minigames, each one explained. Keep the ones you use as a set, for any mod.
+- **Quick settings**: 97 settings for enemies, money, travel, levels, prisoners, horses and minigames, each one explained. Keep the ones you use as a set, for any mod.
 - **Loot tables**: make your own, see the real chance of each line, and choose which enemies, classes or chests use them.
 - **XP table**: the XP of each level and of the professions, and a highest level of up to 60.
 - **Starting groups**: the companions, professions, belongings and story of each company that a new campaign can begin with. Locked ones can be open from the start.
 - **Many at once**: select a whole group, such as every weapon, and change them all in one step, give each one a recipe, or put them all in a loot table.
+- **Model**: give an animal class the look of another of its kind, such as a Ferocious Wolf that looks like a Wolf, and make any class bigger or smaller.
 - **Lists**: add or take out bonuses, attributes, ingredients, loot and the skills of a class.
 - **Name and texts**: in the nine languages of the game.
 - **Duplicate**: a new item, skill, status, title, recipe, loot table, class or faction, made from one that exists.

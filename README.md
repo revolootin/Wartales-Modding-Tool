@@ -2,7 +2,7 @@
 
 *Create your personal experience*
 
-> **OBT1: this is an open beta test.** It was checked on copies of the game files, but it has hardly been tried in real
+> **OBT2: this is an open beta test.** It was checked on copies of the game files, but it has hardly been tried in real
 > campaigns, so you may find mistakes, both in the tool and in the mods made with it. Copy the `save` folder, inside the
 > game folder, before you play with a mod, and try the mod in a new campaign first. You use it at your own risk.
 
@@ -12,10 +12,21 @@ Makes mods for [Wartales](https://store.steampowered.com/app/1527950/Wartales/) 
 choose what to change, by the names you already know from the game, and it packs the mod into a small `res1.pak`. The
 game's own files are never changed.
 
+## What's new in OBT2
+
+- **A new look for animals:** with Model, a Ferocious Wolf can pass for a Wolf.
+- **Bigger or smaller fighters:** Model size works for any class.
+- **Reads the values of a mod:** Quick settings show what is already there, whoever wrote it.
+- **Finer control of battles:** the enemies at the start and the reinforcements in each round are now two settings.
+- **Corrected enemy strength:** Strength of enemy groups now does what it says.
+
+The full list is in the [release notes](../../releases).
+
 ## What it does
 
-- **Quick settings**: 96 of them, each one explained: enemies, money, travel, levels, prisoners, horses, minigames.
+- **Quick settings**: 97 of them, each one explained: enemies, money, travel, levels, prisoners, horses, minigames.
 - **Edit values**: items, skills, statuses, traits, classes, recipes and rules, one by one or many at once.
+- **Looks**: give an animal the look of another of its kind, or make any fighter bigger or smaller.
 - **Something new**: duplicate what exists, put passive skills and traits together from effects, or make variations of
   weapons and armour.
 - **Loot, shops and the map**: loot tables with the real chances, your items in the shops, your own champions and groups.
@@ -31,7 +42,7 @@ Windows 10 computers already have.
 
 1. Download the zip from [Releases](../../releases).
 2. Take the `WartalesModdingTool` folder out of it and put it wherever you like.
-3. Open `WartalesModdingTool.exe`. It finds the game through Steam.
+3. Open `WartalesModdingTool.exe`. It finds the game through Steam, or asks you for the folder.
 
 The program is not digitally signed, so Windows may introduce it with some suspicion: choose **More info** and then
 **Run anyway**. The code is here for anyone who would rather check first.
@@ -49,7 +60,7 @@ click **Create res1.pak**. The **Guide** button explains the rest, and the zip h
 
 ## Found a mistake?
 
-Please open an [issue](../../issues) with the version (OBT1), what you did, what you expected and what happened. If it is
+Please open an [issue](../../issues) with the version (OBT2), what you did, what you expected and what happened. If it is
 about one mod, add its `mod.json`, from `Documents\Wartales Modding Tool\Mods`.
 
 ## Building it yourself

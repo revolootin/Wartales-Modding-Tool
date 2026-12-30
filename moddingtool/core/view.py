@@ -18,7 +18,7 @@ COLS = {
     'max': N('At most'), 'proba': N('Chance, compared with the others'), 'value': N('Value'), 'apCost': N('Valour Points cost'),
     'cooldown': N('Rounds to recharge'), 'capacity': N('Places for companions'), 'minLevel': N('From level'),
     'jobLevel': N('Profession level needed'), 'upValue': N('Growth (upValue)'), 'maxStacks': N('Most stacks'),
-    'requireLevel': N('Level needed'), 'disableLoot': N('Kept out of random loot'), 'time': N('Time'), 'tier': N('Tier'), 'level': N('Level'),
+    'requireLevel': N('Level needed'), 'disableLoot': N('Kept out of random loot'), 'time': N('Time'), 'tier': N('Tier'), 'level': N('Level'), 'model': N('Model'),
     'isPercentage': N('In percent'), 'valueEasy': N('Value on easier difficulties'), 'valueHard': N('Value on harder difficulties'),
 }
 RARITY = {'C': N('Common'), 'U': N('Unusual'), 'R': N('Rare'), 'Legendary': N('Legendary')}
@@ -278,12 +278,16 @@ class View:
         fs, extra = [], []
         for f in self.doc.fields(s, k):
             p, t = f['path'], None
+            if s == 'unitClass' and p == cdb.SCALE:
+                continue                                     # below, in every class
             e = dict(p=p, kind=f['kind'], v=f['v'], group='more', rm=f['rm'])
             if f['kind'] == 'flags':
                 e.update(group='flags', v=f['v'] or 0, none=f['v'] is None, known=[o in FLAGS for o in f['options']], options=[self._flag(o) for o in f['options']],
                          help=[tr(FLAG_HELP[o]) if o in FLAG_HELP else o for o in f['options']])
             elif f['options']:
                 e['options'] = [tr(RARITY[o]) if o in RARITY else spaced(o) for o in f['options']]
+            if f['kind'] == 'model':
+                e['group'] = 'look'
             if f['kind'] == 'ref':
                 if any(p[:len(L['p'])] == L['p'] and len(p) == len(L['p']) + 2 and p[-1] == L['link'] for L in lists):
                     continue                                 # the name of the line itself
@@ -319,6 +323,8 @@ class View:
             if 'line' not in e:
                 e['label'] = self.label(s, row, f)
             fs.append(e)
+        if s == 'unitClass' and isinstance(row.get('model'), str) and isinstance(row.get('props'), dict):
+            fs.append(dict(p=list(cdb.SCALE), kind='scale', v=cdb.size(row), group='look', rm=False, label=tr('Model size')))
         shown = {e.get('tok') for e in fs}
         first = next((e['v'] for e in fs if e.get('tok') == 'a0'), None)
         # a number of the text that is not in this row (from another table, or worked out in the game)

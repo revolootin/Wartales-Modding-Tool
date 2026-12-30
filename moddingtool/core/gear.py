@@ -14,7 +14,8 @@ def rare(r):
 
 def recipes(now, keys):
     """(new recipes, items that have one already, items of a kind that nobody makes). Each is like the recipe of the same kind of item
-    that is closest in rarity, and known from the start."""
+    that is closest in rarity, and costs nothing to learn: the game knows it from the start only at jobLevel 0 or 1, the others are learnt in the
+    Compendium."""
     I, C, models = now.rows('item'), now.rows('craft'), {}
     group = {r['item']: r.get('group') for r in C.values()}
     made = {r['item'] for r in C.values()}

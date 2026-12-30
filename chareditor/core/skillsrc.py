@@ -172,6 +172,8 @@ RISKY = {
     # tied to one boss
     'ThrillOfTheTrack', 'KogoTargetPassive', 'ToroTargetPassive', 'RatMaster', 'DisturbedMind',
     'GlimmersOfMortality', 'PackLeader', 'BossPitG2_Passif',
+    # its Area of Power checks the class: only Kogo and Toro gain from it (user, 2026-12-26)
+    'ForGlory',
     # Horseman: the Horseman tree is left out (KEEP) and the rider's Dismount too; the Horseman tab is read only
     'Horse_Dismount',
     # tied to one fight's scenery (Lisbeth's gases, a Pit status, Adelbarth, Pit light/dark)
