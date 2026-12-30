@@ -6,6 +6,9 @@
 > campaigns, so you may find mistakes, both in the tool and in the mods made with it. Copy the `save` folder, inside the
 > game folder, before you play with a mod, and try the mod in a new campaign first. You use it at your own risk.
 
+All my mods and tools are free, and always will be. If you fancy buying me a coffee, you are most welcome at
+[my Ko-fi page](https://ko-fi.com/revolootin).
+
 ![The tool](docs/images/values.png)
 
 Makes mods for [Wartales](https://store.steampowered.com/app/1527950/Wartales/) without writing code, by Revolootin. You
